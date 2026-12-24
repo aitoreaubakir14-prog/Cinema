@@ -1,3 +1,7 @@
 package kz.college.cinema
 
-fun selectSeat(seats: MutableMap<Int, Boolean>, number: Int): String = "Брондау әлі қосылмаған"
+fun selectSeat(seats: MutableMap<Int, Boolean>, number: Int): String {
+    if (number !in seats) return "Мұндай орын жоқ"
+    seats[number] = true
+    return "Орын брондалды"
+}
